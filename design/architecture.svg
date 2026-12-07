@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="728" viewBox="0 0 1200 728" role="img"><title>From article records to a reproducible finding</title><desc>Two evidence paths stay separate. Original article records yield fresh estimates. Published figure coordinates provide visual comparison for articles, patents and software.</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 8,4 0,8" fill="#47716d"/></marker></defs>
+<rect width="1200" height="728" fill="#ffffff"/>
+<text x="48" y="49" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#096459" text-anchor="start">TEAM SCIENCE   /   REPRODUCTION DESIGN</text>
+<text x="48" y="106" font-family="Georgia, serif" font-size="41" font-weight="400" fill="#162e37" text-anchor="start">Following a finding back to its source</text>
+<text x="49" y="148" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#39515a" text-anchor="start">The report pairs record-level article estimates with a separate reading of the published curves.</text>
+<path d="M48 176H1152" stroke="#c6d3d3" stroke-width="1.4"/>
+<rect x="48" y="230" width="323" height="132" rx="8" fill="#f1f5f5" stroke="#c6d3d3" stroke-width="1.5"/>
+<text x="65" y="265" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#096459" text-anchor="start">Article records</text>
+<text x="65" y="298" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Team size, citation count and</text>
+<text x="65" y="323" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">disruption for each article.</text>
+<rect x="448" y="230" width="325" height="132" rx="8" fill="#e9f4f0" stroke="#c6d3d3" stroke-width="1.5"/>
+<text x="465" y="265" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#096459" text-anchor="start">Re-estimate</text>
+<text x="465" y="298" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Filter eligible records, aggregate</text>
+<text x="465" y="323" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">by team size and measure tails.</text>
+<rect x="48" y="417" width="323" height="132" rx="8" fill="#f1f5f5" stroke="#c6d3d3" stroke-width="1.5"/>
+<text x="65" y="452" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#096459" text-anchor="start">Published figures</text>
+<text x="65" y="485" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Printed curves for articles,</text>
+<text x="65" y="510" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">patents and software.</text>
+<rect x="448" y="417" width="325" height="132" rx="8" fill="#faf1e6" stroke="#c6d3d3" stroke-width="1.5"/>
+<text x="465" y="452" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#85512b" text-anchor="start">Digitize</text>
+<text x="465" y="485" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Read plotted coordinates using</text>
+<text x="465" y="510" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">the axes of each printed panel.</text>
+<path d="M371 296 H443" fill="none" stroke="#47716d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M443.0 296.0 L433.0 300.0 L433.0 292.0 Z" fill="#47716d"/>
+<path d="M371 483 H443" fill="none" stroke="#47716d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M443.0 483.0 L433.0 487.0 L433.0 479.0 Z" fill="#47716d"/>
+<rect x="862" y="320" width="289" height="144" rx="8" fill="#f1f5f5" stroke="#c6d3d3" stroke-width="1.5"/>
+<text x="879" y="355" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#096459" text-anchor="start">Tables → report</text>
+<text x="879" y="388" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Each reported point has</text>
+<text x="879" y="413" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">a panel, team size and</text>
+<text x="879" y="438" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">named statistic.</text>
+<path d="M773 295 H812 V360 H857" fill="none" stroke="#47716d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M857.0 360.0 L847.0 364.0 L847.0 356.0 Z" fill="#47716d"/>
+<path d="M773 482 H812 V425 H857" fill="none" stroke="#47716d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M857.0 425.0 L847.0 429.0 L847.0 421.0 Z" fill="#47716d"/>
+<path d="M48 608H1152" stroke="#c6d3d3" stroke-width="1.4"/>
+<text x="48" y="653" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#096459" text-anchor="start">Research agent</text>
+<text x="48" y="690" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#39515a" text-anchor="start">Given the question, it runs the analysis, inspects the tables and reports which conclusions the inputs support.</text>
+</svg>
