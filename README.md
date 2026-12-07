@@ -2,7 +2,7 @@
 
 An agent-led reproduction of Wu, Wang and Evans (Nature, 2019), using the authors' publicly released article records. Across 24,173,947 eligible papers, solo work reached the top disruption tail at 1.75 times the population rate, compared with 0.28 times for teams of ten.
 
-[English report (PDF)](outputs/report.pdf) · [Study design](design/architecture.pdf) · [Run evidence](research/runs/managed-codex/) · [Independent research-agent check](research/independent-check.md) · [Figures](outputs/figures/) · [Full estimates](data/population-summary.csv)
+[English report (PDF)](outputs/report.pdf) · [Demo video (1 min 42 s)](demo/walkthrough.mp4) · [Study design](design/architecture.pdf) · [Run evidence](research/runs/managed-codex/) · [Independent research-agent check](research/independent-check.md) · [Figures](outputs/figures/) · [Full estimates](data/population-summary.csv)
 
 ## Reproduce locally
 
