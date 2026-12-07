@@ -1,0 +1,10 @@
+{
+  "n": 188732,
+  "d_tail_cut": 0.0267681036911806,
+  "d_boundary_weight": 0.6000000000003638,
+  "c_tail_cut": 83.0,
+  "c_boundary_weight": 0.04502617801047311,
+  "median_citation_cut": 10,
+  "upper_citation_cut": 83,
+  "shown_n": 184121
+}

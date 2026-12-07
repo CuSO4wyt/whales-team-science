@@ -1,0 +1,1 @@
+How does team size relate to disruption and citation impact? Independently recalculate the article panels from the deposited records, compare the published and reconstructed curves, and show which conclusions survive the difference in measurement.

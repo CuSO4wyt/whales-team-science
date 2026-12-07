@@ -1,0 +1,30 @@
+{
+  "doi": "10.7910/DVN/JPWNNK",
+  "version": "4.0",
+  "file_id": 10296408,
+  "archive_md5": "1bbd7dbe12487d0fa40901e1b0ad51e0",
+  "license": "CC0 1.0",
+  "member": "year_PubMedID_teamsize_impact_disrup_title.txt",
+  "url": "https://dataverse.harvard.edu/api/access/datafile/10296408",
+  "counts": {
+    "read": 24174022,
+    "invalid_numeric": 0,
+    "outside_period": 0,
+    "invalid_team": 75,
+    "uncited": 0,
+    "invalid_disruption": 0,
+    "eligible": 24173947
+  },
+  "years": [
+    1954,
+    2014
+  ],
+  "observed_years": [
+    1954,
+    2014
+  ],
+  "sample_n": 188732,
+  "sampling": "SplitMix64 over zero-based source row IDs, lowest 7 bits zero; one chance in 128",
+  "unit": "one source row per article; no deduplication by title or mapped PubMed ID",
+  "retrieved": "2026-12-07"
+}
