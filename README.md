@@ -1,8 +1,8 @@
 # Team size and the character of scientific work
 
-An agent-led reproduction of Wu, Wang and Evans (Nature, 2019), using the authors' publicly released article records. Across 24,173,947 eligible papers, solo work reached the top disruption tail at 1.75 times the population rate, compared with 0.28 times for teams of ten.
+An agent-led reproduction of Wu, Wang and Evans (Nature, 2019), using the authors' publicly released article records. Across 24,173,947 eligible papers, 8.74% of solo papers and 1.39% of ten-author papers reached the pooled 95th-percentile disruption cutoff. Relative to the authors’ 5% baseline, those shares are 1.75 and 0.28.
 
-[English report (PDF)](outputs/report.pdf) · [Demo video (1 min 42 s)](demo/walkthrough.mp4) · [Study design](design/architecture.pdf) · [Run evidence](research/runs/managed-codex/) · [Independent research-agent check](research/independent-check.md) · [Figures](outputs/figures/) · [Full estimates](data/population-summary.csv)
+[English report (PDF)](outputs/report.pdf) · [Narrated walkthrough · 3 min 09 s](demo/walkthrough.mp4) · [Study design](design/architecture.pdf) · [Run evidence](research/runs/managed-codex/) · [Independent research-agent check](research/independent-check.md) · [Figures](outputs/figures/) · [Notebook-defined article estimates](data/notebook-comparison.csv) · [Original article methods](docs/author-article-methods.md)
 
 ## Reproduce locally
 
@@ -12,7 +12,7 @@ Python 3.12 and Make are required. From a fresh checkout:
 make setup && make reproduce
 ```
 
-If your Python 3.12 executable has another name, use `make setup BOOTSTRAP_PYTHON=/path/to/python3.12`. The default command recomputes all sample estimates from 188,732 frozen article rows and rebuilds the five-page report from the fresh sample estimates and checked-in full-data estimates. This path runs offline after installing the pinned dependencies. Use `OUT=another-directory` to publish elsewhere.
+If your Python 3.12 executable has another name, use `make setup BOOTSTRAP_PYTHON=/path/to/python3.12`. The default command analyzes 188,732 frozen article rows, bootstraps the sample tail ratios and compares 60 full-data estimates with the journal’s Figure 3a worksheet. It rebuilds the report using these results and the archived population estimates computed with the authors’ notebook methods. This path runs offline after installing the pinned dependencies. Use `OUT=another-directory` to publish elsewhere.
 
 ```sh
 make full          # download the 1.23 GB public archive, verify its MD5, and rebuild everything
@@ -34,17 +34,18 @@ The optional standalone CLI entry is `make research`. Sign in to Codex CLI and p
 | --- | --- | --- |
 | Source selection | Inspect the primary paper and the authors' Harvard Dataverse deposit. The full archive has 24,174,022 article rows. | [Source inventory](data/SOURCES.md), [sample flow and archive identity](data/manifest.json) |
 | Preparation | Stream selected columns, filter for eligible papers, and retain all team sizes in the percentile reference. Freeze a reproducible record sample across the archive. | [Preparation script](scripts/prepare.py), [sample](data/articles-sample.npz) |
-| Estimation | Compute median citations, percentile of group mean D, mean per-paper percentile, and relative ratios above pooled top-5% cutoffs. Fractional weights handle ties. | [Numerical implementation](scripts/analyze.py), [population reference](data/population-reference.json), [fresh sample estimates](outputs/sample-summary.csv) |
-| Published evidence | Digitize both centerlines for all six panels of Fig. 2 and the age/popularity curves of Fig. 4a-c. Original software Fig. 4c starts at two contributors. | [Approximate plotted values](data/published-curves.csv), [calibration script](scripts/read_printed_figure.py) |
+| Estimation | Follow the authors’ article notebook for mean citations, percentile of group mean disruption, inclusive top-5% ratios and six fixed citation groups. Compare full and seeded reference ranks, with separate median and tie-allocation sensitivities. | [Notebook methods](docs/author-article-methods.md), [recomputation](scripts/notebook_comparison.py), [sensitivity estimates](data/population-summary.csv) |
+| Published evidence | Read the official figure workbooks and independently recover both printed vector curves for software Fig. 2f. | [Official tables](data/publisher/), [figure 2f scale check](docs/figure2f-scale-audit.md) |
 | Report | Draw vector figures and create an English PDF directly from the CSVs. | [Renderer](scripts/report.py), [standalone figures](outputs/figures/) |
 
 ## What reproduced?
 
-- **Article Fig. 2a.** The group mean D moved from the 86.5th to the 36.8th percentile between one and ten authors. Median citations rose from 7 to 12. The published figure shows roughly 22 to 30. In the deposit, those values are much closer to the means. Without the original plotting code, the cause of the discrepancy remains unresolved.
-- **Article Fig. 2d.** The calculated endpoint ratios for top disruption were 1.747 and 0.278, close to the paper's stated 1.72 and 0.28. Highly cited work displayed the opposite overall association. These are observational comparisons.
-- **Within citation strata.** A three-band sensitivity analysis examined whether the disruption differences persist at different citation levels. The original Fig. 3a uses six bands. Interval estimates here use analytic approximations, with the percentile reference and tail thresholds held fixed.
-- **Other domains and mechanisms.** Printed patent and software curves, together with the published reference-age and reference-popularity curves, were recovered from the PDF. Re-estimating those results from raw domain records remains open. Author fixed effects and citation timing require information outside the article release.
+- **Article Fig. 2a.** Disruption fell from percentile 86.54 to 36.84 between one and ten authors using the full reference. The authors’ notebook plots mean citations, while the caption describes medians. Recomputed means rose from 22.03 to 30.23, close to the workbook’s 22.08 and 30.29. The medians were 7 and 12. [Notebook methods](docs/author-article-methods.md)
+- **Article Fig. 2d.** Including all articles at or above the pooled disruption cutoff gives ratios of 1.748 for solo papers and 0.278 for ten-author papers, against 1.720 and 0.276 in the workbook. Citation ratios rose from 0.911 to 1.473. The portable sample also supplies [1,000 conditional bootstrap replicates per team size for the fractional-tie sensitivity](outputs/sample-tail-bootstrap.csv).
+- **Article Fig. 3a.** Using the authors’ six fixed citation groups and all eligible disruption scores as a rank reference, the mean absolute difference across 60 workbook points was 0.648 percentile points. In the highest citation group the solo-to-ten decline was 94.51 to 17.80, compared with the workbook’s 94.86 to 18.14. A seeded 10,000-score draw follows the notebook’s sampling procedure and gives a mean absolute difference of 0.768. [Methods and largest differences](research/figure3a-method.md) · [Estimates](data/notebook-comparison.csv)
+- **Software Fig. 2f.** The printed disruption curve equals the source worksheet divided by 14 at every team size to the precision of the PDF. The citation curve agrees directly. The workbook gives no denominator formula. [Ten-point scale audit](docs/figure2f-scale-audit.md)
+- **Scope.** Patent and software estimates and reference ages come from published aggregates. Independent work-level re-estimation in those domains, author fixed effects and citation timing remain open.
 
 ## Software and data
 
-NumPy and pandas read and summarize the records. ReportLab draws the figures and PDF, and PDFium renders review images and reads the published chart colors. [Dependencies](requirements.txt) are pinned to the verified Python 3.12 environment. The compact numerical sample is derived from CC0 data. Publication figures are represented by extracted numerical readings. [Source and license details](data/SOURCES.md).
+NumPy and pandas read and summarize the records. ReportLab draws the figures and PDF, and PDFium renders review images and reads the published chart colors. The optional Figure 2f vector audit uses qpdf. [Dependencies](requirements.txt) are pinned to the verified Python 3.12 environment. The compact numerical sample is derived from CC0 data. Publication comparisons use the journal’s spreadsheets and independently extracted vector coordinates. [Source and license details](data/SOURCES.md).

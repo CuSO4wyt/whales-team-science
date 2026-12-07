@@ -1,4 +1,4 @@
-"""Create a paginated vector report and three standalone figures from the tabular results."""
+"""Create a paginated vector report and four standalone figures from the tabular results."""
 import argparse, csv, json, math
 from pathlib import Path
 import numpy as np
@@ -64,39 +64,70 @@ def main():
     def load_csv(f):return list(csv.DictReader(f.open()))
     full=load_csv(a.data/"population-summary.csv")
     sample=load_csv(out/"sample-summary.csv")
-    pub=load_csv(a.data/"published-curves.csv"); manifest=json.loads((a.data/"manifest.json").read_text())
+    pub=load_csv(a.data/"publisher-values.csv"); manifest=json.loads((a.data/"manifest.json").read_text())
     ref=json.loads((a.data/"population-reference.json").read_text())
     def measured(name,tab=full,stratum="all"):
         return sorted([r for r in tab if r["estimate_name"]==name and r["stratum"]==stratum],key=lambda r:int(r["team_size"]))
     def vals(name,tab=full,stratum="all",col="estimate"):return np.array([float(r[col]) for r in measured(name,tab,stratum)])
     def series(name,color,stratum="all"):return tuple([vals(name,stratum=stratum),color,False]+[vals(name,stratum=stratum,col=k) for k in ("ci_low","ci_high")])
-    def printed(panel,metric):return np.array([float(r["approximate"]) for r in pub if r["panel"]==panel and r["metric"]==metric])
+    def printed(panel,metric):
+        return np.array([float(r["published"]) for r in pub
+                         if r["panel"] == panel and r["metric"] == metric and int(r["team_size"]) <= 10])
+    audit = load_csv(a.data/"figure2f-scale-audit.csv")
+    strata = load_csv(out/"figure3a-comparison.csv")
+    boot = load_csv(out/"sample-tail-bootstrap.csv")
+    notebook = load_csv(a.data/"notebook-comparison.csv")
+    def original(panel, metric, band="all"):
+        rows = sorted((r for r in notebook if r["panel"] == panel and r["metric"] == metric
+                       and r["stratum"] == band.rstrip("%")), key=lambda r: int(r["team_size"]))
+        return np.array([float(r["estimate"]) for r in rows])
+    bands = list(dict.fromkeys(r["stratum"] for r in strata))
     def approx(panel,metric):return (printed(panel,metric),GREY,True,None,None)
     N=ref["n"];S=manifest["sample_n"]
     dis=vals("percentile_of_mean_D");cites=vals("median_citations");dt=vals("top_D_ratio");ct=vals("top_citation_ratio")
     person=lambda x: f"{x:.0f}" if x%1==0 else f"{x:.1f}"
     figures=out/"figures";figures.mkdir(exist_ok=True)
+    def inclusive_tail(metric, color):
+        ratios = original("2d", metric)
+        counts = np.array([int(r["n"]) for r in measured("top_D_ratio")])
+        proportions = ratios * .05
+        radius = 1.96*np.sqrt(proportions*(1-proportions)/counts)/.05
+        return ratios, color, False, ratios-radius, ratios+radius
     def figures1(c,x,y,w,h):
         cw=(w-20)/2
-        chart(c,x,y,cw,h,"Mean disruption, percentile", [approx("2a","disruption"),series("percentile_of_mean_D",GREEN)],ticks_for(dis,printed("2a","disruption"),step=20))
-        chart(c,x+cw+20,y,cw,h,"Median citations", [approx("2a","impact"),series("median_citations",RUST)],ticks_for(cites,printed("2a","impact"),step=5))
+        chart(c,x,y,cw,h,"Mean disruption, percentile", [series("percentile_of_mean_D",GREEN),approx("2a","disruption")],ticks_for(dis,printed("2a","disruption"),step=20))
+        chart(c,x+cw+20,y,cw,h,"Citations per article", [series("mean_citations",RUST), approx("2a","impact"), series("median_citations",BLUE)],ticks_for(cites,printed("2a","impact"),step=5))
     def figures2(c,x,y,w,h):
         cw=(w-20)/2
-        chart(c,x,y,cw,h,"Top 5% by disruption", [approx("2d","disruption"),series("top_D_ratio",GREEN)],np.arange(0,2.51,.5),1)
-        chart(c,x+cw+20,y,cw,h,"Top 5% by citations", [approx("2d","impact"),series("top_citation_ratio",RUST)],np.arange(0,max(2.5,np.ceil(max(ct)*2)/2)+.001,.5),1)
+        chart(c,x,y,cw,h,"Top 5% by disruption", [inclusive_tail("top_D_ratio_inclusive",GREEN),approx("2d","disruption")],np.arange(0,2.51,.5),1)
+        chart(c,x+cw+20,y,cw,h,"Top 5% by citations", [inclusive_tail("top_citation_ratio_inclusive",RUST),approx("2d","impact")],np.arange(0,max(2.5,np.ceil(max(ct)*2)/2)+.001,.5),1)
     def figures3(c,x,y,w,h):
-        arr=[vals("percentile_of_mean_D",stratum=s) for s in ("lower","middle","upper")]
-        chart(c,x,y,w,h,"Mean disruption, percentile", [series("percentile_of_mean_D",color,s) for color,s in [(GREEN,"lower"),(BLUE,"middle"),(RUST,"upper")]],ticks_for(*arr,step=20))
+        gap = 13
+        cw = (w-2*gap)/3
+        ch = (h-37)/2
+        for i,band in enumerate(bands):
+            rows = sorted((r for r in strata if r["stratum"]==band), key=lambda r:int(r["team_size"]))
+            observed = original("3a", "D_percentile_full", band)
+            published = np.array([float(r["published"]) for r in rows])
+            yy = y + (ch+37 if i<3 else 0)
+            chart(c,x+(i%3)*(cw+gap),yy,cw,ch,band,
+                  [(observed,GREEN,False,None,None),(published,GREY,True,None,None)],[0,50,100],
+                  show_xlabel=False)
     def figures4(c,x,y,w,h):
         cw=(w-24)/3
         for i,(panel,title) in enumerate([("2d","Articles"),("2e","Patents"),("2f","Software")]):
             ds=printed(panel,"disruption");cs=printed(panel,"impact")
+            if panel=="2f":
+                ds=np.array([float(r["pdf_disruption"]) for r in audit])
             chart(c,x+i*(cw+12),y,cw,h,title,[(ds,GREEN,True,None,None),(cs,RUST,True,None,None)],np.arange(0,3.01,1),1,group="Team size")
     names=[("article-impact",figures1),("extreme-outcomes",figures2),("citation-strata",figures3),("published-cross-domain",figures4)]
     for name,draw in names:
-        dest=figures/(name+".pdf");c=canvas.Canvas(str(dest),pagesize=(555,248),invariant=1)
-        draw(c,12,31,530,175)
-        legend(c,30,9,([("All eligible article records",INK,False),("Published curve (digitized)",GREY,True)] if name in ("article-impact","extreme-outcomes") else [("Extreme disruption",GREEN,True),("High impact",RUST,True)] if name=="published-cross-domain" else [("Lower citations",GREEN,False),("Middle",BLUE,False),("Upper",RUST,False)]))
+        page_height = 304 if name=="citation-strata" else 248
+        dest=figures/(name+".pdf");c=canvas.Canvas(str(dest),pagesize=(555,page_height),invariant=1)
+        draw(c,12,44,530,page_height-113)
+        if name=="citation-strata":
+            txt(c,226,30,"Authors per article",9,color=MUTED)
+        legend(c,30,9,([("Recalculated",INK,False),("Median citations",BLUE,False),("Publisher source data",GREY,True)] if name=="article-impact" else [("Recalculated",INK,False),("Publisher source data",GREY,True)] if name=="extreme-outcomes" else [("Extreme disruption",GREEN,True),("High impact",RUST,True)] if name=="published-cross-domain" else [("Recalculated",GREEN,False),("Publisher source data",GREY,True)]))
         c.showPage();c.save()
         d=pypdfium2.PdfDocument(dest);d[0].render(scale=2).to_pil().save(figures/(name+".png"));d.close()
     c=canvas.Canvas(str(out/"report.pdf"),pagesize=A4,invariant=1)
@@ -110,66 +141,81 @@ def main():
     def sub(y,t):txt(c,46,y,t,13,"Helvetica-Bold")
     def note(y,t):return para(c,46,y,t,size=9,leading=13)
     head(1,"01  /  Typical outcomes","Team size, disruption and citation impact")
-    y=para(c,46,H-120,f"Do large teams attract more citations while small teams produce more disruptive papers? We recalculated the article panels of Figure 2 using {N:,} eligible records from the authors' public release. The original curves are overlaid to show where the new calculation agrees and where it departs.")
+    y=para(c,46,H-120,f"Do large teams attract more citations while small teams produce more disruptive papers? We recalculated the article panels of Figure 2 using {N:,} eligible records from the authors' public release. The dashed lines show the values in the journal's source workbook.")
     figures1(c,45,H-375,W-90,145)
-    legend(c,78,H-396,[("Recalculated",INK,False),("Published curve (digitized)",GREY,True)])
-    note(H-412,"Figure 1. Articles published from 1954 to 2014. The left axis gives the pooled percentile of each team's mean disruption score. The right chart shows the median citation count. Vertical intervals are approximate 95% intervals conditional on the released records and rank reference. Many are smaller than the symbols.")
+    legend(c,62,H-396,[("Mean D",GREEN,False),("Mean citations",RUST,False),("Median citations",BLUE,False),("Publisher source data",GREY,True)])
+    note(H-412,"Figure 1. Articles published from 1954 to 2014. The left axis gives the pooled percentile of each team's mean disruption score. The right panel shows the arithmetic mean and median of citations against the workbook series. Vertical intervals are approximate 95% intervals conditional on the released records and rank reference. Many are smaller than the symbols.")
     sub(H-493,"What changed between one and ten authors?")
-    para(c,46,H-509,f"The percentile of mean disruption moved from <b>{dis[0]:.1f}</b> for solo papers to <b>{dis[-1]:.1f}</b> for ten-author papers. Median citations moved from <b>{person(cites[0])}</b> to <b>{person(cites[-1])}</b>. The printed citation curve reads approximately {printed('2a','impact')[0]:.0f} and {printed('2a','impact')[-1]:.0f} at the same endpoints. The corresponding means in the release are {vals('mean_citations')[0]:.1f} and {vals('mean_citations')[-1]:.1f}. Across all ten groups, the plotted curve is closer to the means (average gap {np.abs(vals('mean_citations')-printed('2a','impact')).mean():.2f} citations) than to the medians ({np.abs(cites-printed('2a','impact')).mean():.2f}). The authors' exact plotting transformation remains unverified.")
+    para(c,46,H-509,f"The percentile of mean disruption moved from <b>{dis[0]:.1f}</b> for solo papers to <b>{dis[-1]:.1f}</b> for ten-author papers. Median citations moved from <b>{person(cites[0])}</b> to <b>{person(cites[-1])}</b>. The Fig. 2a workbook gives {printed('2a','impact')[0]:.2f} and {printed('2a','impact')[-1]:.2f}. The corresponding means in the release are {vals('mean_citations')[0]:.1f} and {vals('mean_citations')[-1]:.1f}. Across all ten groups, the plotted curve is closer to the means (average gap {np.abs(vals('mean_citations')-printed('2a','impact')).mean():.2f} citations) than to the medians ({np.abs(cites-printed('2a','impact')).mean():.2f}). The authors’ public notebook plots the mean. The published caption calls it a median.")
     sub(H-621,"What does disruption measure?")
     para(c,46,H-638,"A later paper may cite the focal article alone (i), cite both it and its references (j), or cite only its references (k). The score D = (i - j) / (i + j + k) rises when later work cites the focal article without also citing its predecessors. It describes citation behavior. The release supplies D directly. It omits the citation edges needed to reconstruct the index.")
     c.showPage()
     head(2,"02  /  Extreme outcomes","Which teams reach the upper tail?")
     para(c,46,H-120,"Figure 2d asks how often articles from each team size enter the top 5% of the full article population. A ratio of 1 means a team contributes top-tail work at the population rate. A ratio of 2 means twice that rate.")
     figures2(c,45,H-373,W-90,150)
-    legend(c,78,H-394,[("Recalculated",INK,False),("Published curve (digitized)",GREY,True)])
-    note(H-414,f"Figure 2. Ratios use {N:,} eligible papers and a common 5% baseline across all team sizes. Ties at the cutoff receive equal fractional weight. Intervals condition on these empirical thresholds. The horizontal line marks the 5% baseline.")
+    legend(c,78,H-394,[("Recalculated",INK,False),("Publisher source data",GREY,True)])
+    note(H-414,f"Figure 2. Ratios use {N:,} eligible papers and a common 5% baseline across all team sizes. Following the authors’ notebook, all ties at the cutoff count toward the tail. Intervals condition on these empirical thresholds. The horizontal line marks the 5% baseline.")
     sub(H-491,"How close is the reproduction?")
-    para(c,46,H-509,f"Solo papers reached the disruption tail at <b>{dt[0]:.2f} times</b> the baseline, compared with <b>{dt[-1]:.2f} times</b> for ten-author teams. The original Figure 2 caption gives 1.72 and 0.28. For highly cited articles the corresponding recalculated ratios were {ct[0]:.2f} and {ct[-1]:.2f}. These comparisons describe differences across observed teams. They do not identify the effect of changing a team's size.")
-    sub(H-625,"A small file for independent checks")
-    dts=vals("top_D_ratio",sample)
-    para(c,46,H-643,f"The bundled sample contains {S:,} article records selected reproducibly from throughout the archive. Rerunning Figure 2d on those rows gives disruption ratios of {dts[0]:.2f} (one author) and {dts[-1]:.2f} (ten authors). The sample and population estimates can be inspected separately in the CSV files.")
+    direct_d = original("2d","top_D_ratio_inclusive")
+    direct_c = original("2d","top_citation_ratio_inclusive")
+    para(c,46,H-509,f"Using the authors’ inclusive cutoff, the disruption ratios were <b>{direct_d[0]:.3f} and {direct_d[-1]:.3f}</b> at one and ten authors. The workbook gives {printed('2d','disruption')[0]:.3f} and {printed('2d','disruption')[-1]:.3f}. For citations the corresponding ratios were {direct_c[0]:.3f} and {direct_c[-1]:.3f} (workbook {printed('2d','impact')[0]:.3f} and {printed('2d','impact')[-1]:.3f}). Giving tied articles fractional weight so exactly 5% qualify yields disruption ratios of {dt[0]:.3f} and {dt[-1]:.3f}.")
+    sub(H-617,"Do the endpoint estimates hold in a smaller sample?")
+    sample_d = {int(r["team_size"]):r for r in boot if r["estimate_name"]=="top_D_ratio"}
+    def bootstrap_text(size):
+        row = sample_d[size]
+        return f"{float(row['estimate']):.2f} (95% interval {float(row['ci_low']):.2f} to {float(row['ci_high']):.2f})"
+    para(c,46,H-633,f"With fractional cutoff weights, the {S:,}-article sample gives {bootstrap_text(1)} for solo papers and {bootstrap_text(10)} for ten authors. We resampled articles within team size 1,000 times (seed 2019), holding the sample tail cutoff and tie weights fixed.")
     c.showPage()
     head(3,"03  /  Scope and sensitivity","How sensitive is the pattern?")
-    lo=ref["median_citation_cut"];hi=ref["upper_citation_cut"]
-    para(c,46,H-119,f"We repeated the calculation within three groups based on the full citation distribution. The lower group includes articles with at most {lo} citations and the upper group starts at {hi}. The middle group contains all counts in between. All use the same disruption percentile reference.")
-    figures3(c,45,H-365,W-90,145)
-    legend(c,78,H-385,[("Lower citations",GREEN,False),("Middle",BLUE,False),("Upper",RUST,False)])
-    note(H-405,"Figure 3. This three-stratum check is adapted from Figure 3a. The original uses six percentile bands. The data and confidence intervals follow Figure 1. The comparison does not adjust for publication year, field, or author identity.")
-    sub(H-468,"Two ways to summarize disruption")
-    alt=vals("mean_of_paper_percentiles");upper=vals("percentile_of_mean_D",stratum="upper")
-    para(c,46,H-483,f"Within the upper citation group, the percentile of mean D moves from {upper[0]:.1f} to {upper[-1]:.1f} between one and ten authors. Across all articles, ranking each paper first and then averaging its percentile instead yields {alt[0]:.1f} and {alt[-1]:.1f}. The order of averaging and ranking changes the numerical scale.")
-    sub(H-594,"What the cross-domain evidence supports")
-    pat=printed("2b","disruption");soft=printed("2c","disruption")
-    para(c,46,H-612,f"In the published figure, the patent disruption percentile moves from approximately {pat[0]:.0f} to {pat[-1]:.0f} and the software percentile from {soft[0]:.0f} to {soft[-1]:.0f}. These values were digitized from the printed curves. Article-level recomputation is independent of that extraction. Patent- and software-level re-estimation, fixed effects, reference ages and citation timing require additional inputs.")
+    para(c,46,H-119,"Does the small-team pattern persist among papers with similar citation counts? We used the six citation-count ranges in the authors’ Figure 3a notebook. Each panel compares our article-level estimate with the journal's workbook at ten team sizes.")
+    figures3(c,45,H-441,W-90,237)
+    txt(c,254,H-449,"Authors per article",9,color=MUTED)
+    legend(c,100,H-470,[("Recalculated",GREEN,False),("Publisher source data",GREY,True)])
+    note(H-486,"Figure 3. Panels show citation percentile bands. All vertical axes give the pooled percentile of the group's mean D, from 0 to 100. Dashed lines reproduce sheet a of the Figure 3 workbook. Curves use the full article population.")
+    sub(H-557,"How close are the 60 points?")
+    estimates = np.concatenate([original("3a","D_percentile_full",b) for b in bands])
+    seeded = np.concatenate([original("3a","D_percentile_seeded",b) for b in bands])
+    ordered = [r for b in bands for r in sorted((r for r in strata if r["stratum"]==b),key=lambda r:int(r["team_size"]))]
+    published_3a = np.array([float(r["published"]) for r in ordered])
+    delta = estimates-published_3a
+    ix=int(np.argmax(np.abs(delta)))
+    worst=ordered[ix]
+    para(c,46,H-574,f"The mean absolute difference was <b>{np.abs(delta).mean():.2f} percentile points</b>. {int((np.abs(delta)<=1).sum())} of 60 estimates were within one point. The largest gap was at {worst['team_size']} authors in the {worst['stratum']} band ({estimates[ix]:.2f} recalculated, {published_3a[ix]:.2f} published). The two largest gaps occur near D = 0, where many papers tie.")
+    sub(H-660,"Does the choice of reference change the result?")
+    para(c,46,H-677,f"The notebook ranks each group against 10,000 randomly drawn disruption scores. Its original seed is unknown. Our fixed draw (seed 2019) gives a mean absolute gap of {np.abs(seeded-published_3a).mean():.2f} points. Using the full reference and deriving the bands from citation midranks gives {np.mean([abs(float(r['midrank_minus_published'])) for r in strata]):.2f}. All three calculations show lower disruption for ten-author teams than for solo authors in each band.")
     c.showPage()
     head(4,"04  /  Published evidence","The wider pattern in the published figures")
-    para(c,46,H-119,"The published article, patent and software curves all relate team size to the relative frequency of extreme outcomes. We digitized their centerlines to compare the domains directly. Only the article estimates on the earlier pages were recalculated from individual records.")
-    figures4(c,45,H-360,W-90,145)
-    legend(c,78,H-380,[("Extreme disruption",GREEN,True),("High impact",RUST,True)])
-    note(H-400,"Figure 4. Approximate values read from the original Figure 2d-f. Impact uses the top 5% in each domain. Extreme disruption uses the top 5% for articles and patents, and D = 1 for software. Each ratio is relative to the respective population rate. Original source windows are 1954-2014, 2002-2014 and 2011-2014.")
-    sub(H-490,"How far back do teams look?")
-    para(c,46,H-505,"The original Figure 4a-c links team size to the age and citation popularity of references. The figures below are readings of those published lines. The deposited article-level file does not include references or their historical citation counts.")
-    xvals=[47,149,261,385]
-    for xx,headtext in zip(xvals,["Domain","Teams compared","Mean age (years)","Median popularity"]):txt(c,xx,H-579,headtext,9,"Helvetica-Bold")
-    line(c,47,H-587,W-48,H-587)
+    para(c,46,H-119,"The source workbooks compare articles, patents and software. We checked these published values against the figure. Article-level evidence for the first domain appears on pages 1-3. The other two domains use published aggregates.")
+    figures4(c,45,H-327,W-90,126)
+    legend(c,78,H-350,[("Extreme disruption",GREEN,True),("High impact",RUST,True)])
+    note(H-370,"Figure 4. Published Figure 2d-f. Extreme disruption is the top 5% for articles and patents and D = 1 for software. All citation curves use the workbook. The green software curve shows the vector coordinates in the printed PDF.")
+    sub(H-446,"Why do the two versions of the software curve differ?")
+    first,last=audit[0],audit[-1]
+    para(c,46,H-461,f"At one and ten contributors, the Excel disruption ratios are <b>{float(first['workbook_disruption']):.4f} and {float(last['workbook_disruption']):.4f}</b>. In print they are <b>{float(first['pdf_disruption']):.4f} and {float(last['pdf_disruption']):.4f}</b>. Dividing the Excel values by <b>14</b> reproduces all ten plotted points (maximum absolute difference below 0.000021). The citation series matches without rescaling.")
+    para(c,46,H-545,"The caption says 69% of software projects reached D = 1. Changing a 5% reference to 70% would produce a factor of 14. Using 69% would produce 13.8. The workbook contains values without a denominator formula. The public notebook covers article figures only. The historical reason for using 14 remains unknown.")
+    sub(H-623,"How far back do teams look?")
+    note(H-639,"Figure 4a-c source workbooks. Entries show the two endpoint values for each domain.")
+    xvals=[47,153,252,388]
+    for xx,headtext in zip(xvals,["Domain","Team sizes","Mean age (years)","Median popularity"]): txt(c,xx,H-670,headtext,9,"Helvetica-Bold")
+    line(c,47,H-678,W-48,H-678)
     for k,(panel,domain,teams) in enumerate([("4a","Articles","1 and 10"),("4b","Patents","1 and 10"),("4c","Software","2 and 10")]):
-        age=printed(panel,"reference_age");pop=printed(panel,"reference_popularity");yy=H-608-k*24
-        for xx,value in zip(xvals,[domain,teams,f"{age[0]:.1f} to {age[-1]:.1f}",f"{pop[0]:.1f} to {pop[-1]:.1f}"]):txt(c,xx,yy,value,9.4)
-    note(H-694,"Software curves begin at team size 2. Published lines can fluctuate between the endpoints. The table describes the plotted pattern and cannot establish a mechanism for it.")
+        age=printed(panel,"reference_age");pop=printed(panel,"reference_popularity");yy=H-699-k*19
+        for xx,value in zip(xvals,[domain,teams,f"{age[0]:.2f} to {age[-1]:.2f}",f"{pop[0]:g} to {pop[-1]:g}"]):txt(c,xx,yy,value,9.4)
     c.showPage()
     head(5,"05  /  Evidence and methods","Data, estimators and verification")
     sub(H-137,"Archive and sample")
     counts=manifest["counts"]
     para(c,46,H-153,f"The authors' Harvard Dataverse release (v4.0, file 10296408) supplies a year, article identifier, team size, citations, D and title for each row. We read {counts['read']:,} rows and retained {N:,} with a year from 1954 to 2014, positive integer team size, at least one citation and valid D in [-1, 1]. Zero D is retained. Each source row is a work. Figures show {ref['shown_n']:,} papers with 1 to 10 authors. Larger teams still contribute to the reference distribution. The released citation totals and scores are used as supplied.")
     sub(H-285,"Definitions and uncertainty")
-    para(c,46,H-302,f"For a score x, its percentile is 100 times the fraction below x plus half the fraction tied at x. We rank each team-size group's arithmetic mean D against all eligible papers. The paper describes a percentile of mean D for review articles, but the exact Figure 2 reference population and tie convention could not be verified. For Figure 2d the threshold values are D = {ref['d_tail_cut']:.5g} and {ref['c_tail_cut']:.0f} citations. Each boundary observation receives the same fraction needed to make the reference tail exactly 5%.")
-    para(c,46,H-422,"Approximate 95% intervals use the standard error of mean D (then map both limits to percentiles), a sign-test normal approximation for median citations, and the standard error of fractional membership for the tail. Group observations are treated as independent. The paper used bootstrap intervals. Ties and clustering by author can affect precision.")
+    para(c,46,H-302,f"The authors’ notebook ranks each group’s mean D against a random draw of 10,000 article scores. We report the full-population rank and repeat the notebook procedure with seed 2019. Figure 3a uses the authors’ six integer citation ranges. The Figure 2d population cutoffs are D = {ref['d_tail_cut']:.5g} and {ref['c_tail_cut']:.0f} citations. The notebook includes cutoff ties and divides by 0.05. We also compute fractional weights to test sensitivity to this convention.")
+    para(c,46,H-422,"Our conditional 95% intervals use standard errors for group means and tail shares and a sign-test approximation for median citations. The original Figure 2a code used 50 bootstrap draws of one tenth of each group. Our Figure 2d sample check uses 1,000 full-size within-group draws. These intervals do not account for clustering by author.")
     sub(H-520,"Follow a plotted point")
-    para(c,46,H-538,"Open <b>data/population-summary.csv</b>. Select panel 2d, team_size 1, estimate_name top_D_ratio. Its estimate, interval and sample size feed the first green point on page 2. <b>make reproduce</b> recomputes the bundled sample and rebuilds the report. <b>make full</b> reconstructs the population and sample from the checksum-verified original ZIP.")
+    para(c,46,H-538,"In <b>data/notebook-comparison.csv</b>, select panel 2d, team_size 1, metric top_D_ratio_inclusive. Its estimate and sample size produce the first green point and its conditional interval on page 2. <b>make reproduce</b> recomputes the bundled sample and rebuilds the report. <b>make full</b> reconstructs the population and sample from the checksum-verified original ZIP.")
     sub(H-643,"Sources")
     y=note(H-659,'Wu, L., Wang, D. &amp; Evans, J. A. (2019). <i>Large teams develop and small teams disrupt science and technology.</i> Nature 566, 378-382. <link href="https://doi.org/10.1038/s41586-019-0941-9" color="#096F64">doi:10.1038/s41586-019-0941-9</link>')
-    note(y-9,'Wu, L., Wang, D. &amp; Evans, J. A. <i>Replication Data</i>, Harvard Dataverse, version 4.0 (CC0). <link href="https://doi.org/10.7910/DVN/JPWNNK" color="#096F64">doi:10.7910/DVN/JPWNNK</link>')
+    y=note(y-9,'Wu, L., Wang, D. &amp; Evans, J. A. <i>Replication Data</i>, Harvard Dataverse, version 4.0 (CC0). <link href="https://doi.org/10.7910/DVN/JPWNNK" color="#096F64">doi:10.7910/DVN/JPWNNK</link>')
+    y=note(y-8, 'Nature Source Data, Figures 2-4. <link href="https://www.nature.com/articles/s41586-019-0941-9#Sec23" color="#096F64">Publisher workbooks</link>. The <link href="https://nbviewer.org/urls/dl.dropboxusercontent.com/s/2k9sqq9nhnxstjy/SmallTeam_CodeForMainFigures.ipynb" color="#096F64">authors’ article notebook</link> gives the means, thresholds and citation ranges used here.')
+    note(y-7, "The released article records do not contain the information needed to estimate author fixed effects or citation timing. Patent and software results here use published aggregates.")
     c.showPage();c.save()
     print(out/"report.pdf")
 

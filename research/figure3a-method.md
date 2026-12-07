@@ -1,22 +1,24 @@
-# Disruption within six citation bands
+# Disruption within six citation groups
 
-Wu, Wang and Evans group articles by citation percentile, then plot disruption against team size within each band. The source workbook gives one disruption percentile per band and team size. Its sheet `a` labels the six series in columns B–G and gives team size (1–10) in H. It contains 60 estimates and no article identifiers, tie assignments or uncertainty intervals. [Paper and source data for Fig. 3](https://doi.org/10.1038/s41586-019-0941-9)
+Wu, Wang and Evans plot the percentile of mean article disruption for team sizes 1–10 in six citation groups. The authors’ notebook supplies the group boundaries and rank procedure. The publisher’s Figure 3 workbook gives all sixty comparison points on sheet `a`, with group ranks in columns B–G and team size in H. [Original notebook, Figure 3a](https://nbviewer.org/urls/dl.dropboxusercontent.com/s/2k9sqq9nhnxstjy/SmallTeam_CodeForMainFigures.ipynb#Figure-3a) · [Official data](../data/published-figure3a.csv) · [Article methods](../docs/author-article-methods.md)
 
-We used all 24,173,947 eligible article records to define the two reference distributions, including teams larger than ten. The primary reconstruction assigns every article with the same citation count to the same band according to the midpoint of that count's empirical rank interval. An exact boundary midpoint goes into the lower band. The resulting six whole-paper bands contained 1, 2–9, 10–23, 24–52, 53–84 and 85 or more citations. Because citations are discrete, their shares can differ from the nominal percentages.
+## Original citation groups
 
-Within each band and team size we averaged raw disruption (D), then looked up that mean's midpoint percentile among all eligible article D values. In the summary CSVs, `3a` denotes these estimates and `n` counts the articles. Intervals transform the two endpoints of a normal 95% interval for mean D using the same pooled distribution, holding its ranks and band cutoffs fixed.
+The notebook uses the positive citation counts shown below. Within each citation group and team size, it takes the arithmetic mean of raw disruption, then ranks that mean against the same 10,000 article disruption scores used for Figure 2a. The reference is sampled without replacement across all team sizes. The notebook supplies no seed. Our primary comparison uses its citation groups and ranks the group means against all 24,173,947 eligible released articles. A second calculation uses one reproducible 10,000-score reference drawn with seed 2019. The full reference makes the comparison independent of random sampling. [Estimator](../scripts/notebook_comparison.py) · [Group counts, means and both ranks](../data/notebook-comparison.csv)
 
-The `3a-fractional` sensitivity calculation splits a citation tie across adjacent bands in proportion to its overlap with each band's rank interval. Each tied article receives identical fractional weights and the pooled bands have their exact nominal shares. We then rank each cell's weighted mean D. Here `n` counts all articles contributing positive weight to the cell, so summing these counts across bands can count a boundary article twice. Intervals use a fixed-weight standard error for the weighted mean. The source workbook leaves the authors' tie rule and percentile transformation unspecified. [Estimator](../scripts/analyze.py) · [Full-data tie boundaries](../data/population-reference.json)
+| Citation group | Citations | Recomputed solo → ten, full reference | Workbook solo → ten | Mean absolute difference across ten sizes |
+| --- | --- | ---: | ---: | ---: |
+| 0–10% | 1 | 80.29 → 74.48 | 79.07 → 74.25 | 1.07 |
+| 10–50% | 2–9 | 83.01 → 56.57 | 82.40 → 56.72 | 0.97 |
+| 50–75% | 10–23 | 86.12 → 38.43 | 85.93 → 38.84 | 0.69 |
+| 75–90% | 24–52 | 88.84 → 28.29 | 89.03 → 28.96 | 0.51 |
+| 90–95% | 53–83 | 91.01 → 22.42 | 91.39 → 22.75 | 0.36 |
+| 95–100% | 84 and above | 94.51 → 17.80 | 94.86 → 18.14 | 0.29 |
 
-| Citation band | Reconstructed solo → ten | Published solo → ten | Mean absolute difference, all ten sizes |
-| --- | ---: | ---: | ---: |
-| 0–10% | 80.29 → 74.48 | 79.07 → 74.25 | 1.07 |
-| 10–50% | 83.01 → 56.57 | 82.40 → 56.72 | 0.97 |
-| 50–75% | 86.12 → 38.43 | 85.93 → 38.84 | 0.69 |
-| 75–90% | 88.84 → 28.29 | 89.03 → 28.96 | 0.51 |
-| 90–95% | 91.04 → 22.27 | 91.39 → 22.75 | 0.54 |
-| 95–100% | 94.53 → 17.81 | 94.86 → 18.14 | 0.31 |
+Across all sixty comparisons, the mean absolute difference was 0.648 percentile points with the full reference and 0.768 with the seeded reference. With the full reference, 54 points fell within one percentile point of the workbook. The two largest differences were at five authors and 2–9 citations (+6.90 points), and nine authors and one citation (+6.82 points). Their released group means are +0.0000552 and +0.0000141. Since 6.24% of released disruptions equal zero, a small change in a group mean across zero can shift its rank by more than six points. The workbook gives the original ranks only, so the cause of those two discrepancies remains open. [Estimates](../data/notebook-comparison.csv) · [Published values](../data/published-figure3a.csv)
 
-All differences are in percentile points. For 54 of 60 cells the whole-paper estimate fell within one point of the workbook. The largest gaps were at five authors in the 10–50% band (+6.90) and nine authors in the 0–10% band (+6.82). Switching to fractional ties changed any individual estimate by at most 0.65 points. Mean absolute differences across all 60 points were 0.681 for whole-paper bands and 0.685 with fractional ties. The steeper solo-to-ten decline in more highly cited bands survives both conventions. [All 60 comparisons](../outputs/figure3a-comparison.csv)
+## Sensitivity to citation ties
 
-Run `python scripts/compare_figure3a.py` from the repository root to rebuild the comparison from the full-data summary and the published table. For the portable sample, pass `--summary outputs/sample-summary.csv --out outputs/sample-figure3a-comparison.csv`. The sample derives its reference distributions from its own records.
+The separate `3a` series in `data/population-summary.csv` assigns an entire citation tie using its midpoint rank. This moves articles with 84 citations into the 90–95% band and starts the highest band at 85. The `3a-fractional` series distributes boundary ties proportionally so each pooled band has its nominal size. Across sixty cells, the mean absolute difference from the workbook is 0.681 percentile points for whole ties and 0.685 for fractional ties. Either alternative preserves the steep solo-to-ten decline in the most highly cited group. Intervals in those tables describe uncertainty in the cell means conditional on the chosen cutoffs and reference. The original Figure 3a notebook plots point estimates. [Sensitivity estimates](../data/population-summary.csv) · [Paired sensitivity comparisons](../outputs/figure3a-comparison.csv)
+
+To regenerate the notebook-defined estimates after preparing the full article arrays, run `python scripts/notebook_comparison.py data/raw/full.npz`. The output includes full-reference and seed-specific estimates for all six groups. For the sensitivity analyses, `python scripts/compare_figure3a.py` pairs the full-data summary estimates with the publisher’s points. The optional sample uses `--summary outputs/sample-summary.csv --out outputs/sample-figure3a-comparison.csv` and defines its reference distributions from its own rows.

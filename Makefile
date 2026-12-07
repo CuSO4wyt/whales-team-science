@@ -9,6 +9,8 @@ setup:
 	.venv/bin/python -m pip install -r requirements.txt
 reproduce:
 	$(PYTHON) scripts/analyze.py data/articles-sample.npz --name sample --out "$(OUT)"
+	$(PYTHON) scripts/compare_figure3a.py --out "$(OUT)/figure3a-comparison.csv"
+	$(PYTHON) scripts/bootstrap_sample.py --out "$(OUT)"
 	$(PYTHON) scripts/report.py --out "$(OUT)"
 full:
 	mkdir -p data/raw
@@ -17,6 +19,7 @@ full:
 	$(PYTHON) scripts/analyze.py data/raw/full.npz --name full --out "$(OUT)"
 	cp "$(OUT)/full-summary.csv" data/population-summary.csv
 	cp "$(OUT)/full-reference.json" data/population-reference.json
+	$(PYTHON) scripts/notebook_comparison.py data/raw/full.npz
 	$(MAKE) reproduce PYTHON="$(PYTHON)" OUT="$(OUT)"
 research:
 	$(PYTHON) scripts/research.py
