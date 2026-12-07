@@ -6,5 +6,26 @@
   "c_boundary_weight": 0.3633762297962093,
   "median_citation_cut": 10,
   "upper_citation_cut": 84,
-  "shown_n": 23573988
+  "shown_n": 23573988,
+  "citation_band_upper_inclusive": [
+    1,
+    9,
+    23,
+    52,
+    84
+  ],
+  "citation_band_crossing_counts": [
+    1,
+    10,
+    24,
+    53,
+    84
+  ],
+  "citation_band_lower_fractions": [
+    0.9899719560568446,
+    0.08954770132540134,
+    0.45772507204847235,
+    0.018634575854199375,
+    0.6366237702037948
+  ]
 }
