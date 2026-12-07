@@ -24,3 +24,25 @@ The notebook evaluates the 10th, 50th, 75th, 90th and 95th percentiles of citati
 | 75–90 | 24–52 |
 | 90–95 | 53–83 |
 | 95–100 | 84 and above |
+
+## Repeating the point estimates on the released article records
+
+The released file yields 24,173,947 eligible articles under the repository’s stated filters. The notebook reports 24,174,022 input articles. The new calculation uses the released records and the notebook’s estimators; the 10,000-score comparison uses Python’s `random.Random(2019)` to draw row positions without replacement, in original input order. An additional calculation uses every eligible score for the rank. Both implement SciPy’s default rank treatment of ties. Descriptive counts, raw group means and both rank estimates are available for each group. [Dataverse release](https://doi.org/10.7910/DVN/JPWNNK) · [Calculation](../scripts/notebook_comparison.py) · [All 240 estimates](../data/notebook-comparison.csv)
+
+| Article series | Released records at sizes 1 → 10 | Workbook at sizes 1 → 10 | Mean absolute difference across the full series |
+| --- | --- | --- | ---: |
+| 2a mean citations | 22.03 → 30.23 | 22.08 → 30.29 | 0.038 citations |
+| 2a full-reference percentile of mean disruption | 86.54 → 36.84 | 86.25 → 36.82 | 0.333 percentile points |
+| 2a seeded-reference percentile of mean disruption | 86.25 → 36.17 | 86.25 → 36.82 | 0.524 percentile points |
+| 2d inclusive disruption ratio | 1.748 → 0.278 | 1.720 → 0.276 | 0.0084 ratio units |
+| 2d inclusive citation ratio | 0.911 → 1.473 | 0.930 → 1.502 | 0.0229 ratio units |
+
+The inclusive thresholds on the released records are D ≥ 0.027027027027 and citations ≥ 84. The Figure 2 table compares ten team sizes for each row. Figure 3a contains sixty estimates across the six citation groups. Their mean absolute difference from the workbook is 0.648 percentile points using the full reference and 0.768 using the seeded reference. The highest citation group declines from 94.51 to 17.80 on the full reference, compared with 94.86 to 18.14 in the workbook. [Figure 2 workbook](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-019-0941-9/MediaObjects/41586_2019_941_MOESM4_ESM.xlsx) · [Figure 3 workbook](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-019-0941-9/MediaObjects/41586_2019_941_MOESM5_ESM.xlsx)
+
+The largest Figure 3a differences occur near zero disruption. Five-person teams with 2–9 citations have a released mean of +0.0000552 and rank at 74.09, compared with 67.19 in the workbook. Nine-person teams with one citation have a released mean of +0.0000141 and rank at 73.72, compared with 66.90. Exactly zero accounts for 6.24% of released scores, so a mean crossing zero can move more than six percentile points. The workbook supplies ranks only; the original group means and the cause of these particular differences remain unknown. [Figure 3 workbook](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-019-0941-9/MediaObjects/41586_2019_941_MOESM5_ESM.xlsx)
+
+From the repository root, run the following after the full data preparation step. The default output is `data/notebook-comparison.csv`. Supply `--seed` and `--output` to explore a different reference draw. Its `n` column counts articles in each group; `estimate` contains point estimates. The authors’ bootstrap procedure is described above.
+
+```sh
+python scripts/notebook_comparison.py data/raw/full.npz
+```
