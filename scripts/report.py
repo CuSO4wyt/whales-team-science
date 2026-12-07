@@ -151,7 +151,7 @@ def main():
     para(c,46,H-638,"A later paper may cite the focal article alone (i), cite both it and its references (j), or cite only its references (k). The score D = (i - j) / (i + j + k) rises when later work cites the focal article without also citing its predecessors. It describes citation behavior. The release supplies D directly. It omits the citation edges needed to reconstruct the index.")
     c.showPage()
     head(2,"02  /  Extreme outcomes","Which teams reach the upper tail?")
-    para(c,46,H-120,"Figure 2d asks how often articles from each team size enter the top 5% of the full article population. A ratio of 1 means a team contributes top-tail work at the population rate. A ratio of 2 means twice that rate.")
+    para(c,46,H-120,"Figure 2d counts articles at or above the population’s 95th percentile. A ratio of 1 means that 5% of a team-size group meets the cutoff. A ratio of 2 means that 10% qualifies. Including ties can put more than 5% of all articles above or at the cutoff.")
     figures2(c,45,H-373,W-90,150)
     legend(c,78,H-394,[("Recalculated",INK,False),("Publisher source data",GREY,True)])
     note(H-414,f"Figure 2. Ratios use {N:,} eligible papers and a common 5% baseline across all team sizes. Following the authors’ notebook, all ties at the cutoff count toward the tail. Intervals condition on these empirical thresholds. The horizontal line marks the 5% baseline.")
