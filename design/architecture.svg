@@ -1,40 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="728" viewBox="0 0 1200 728" role="img"><title>From article records to a reproducible finding</title><desc>Two evidence paths stay separate. Original article records yield fresh estimates. Published figure coordinates provide visual comparison for articles, patents and software.</desc>
-<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 8,4 0,8" fill="#47716d"/></marker></defs>
-<rect width="1200" height="728" fill="#ffffff"/>
-<text x="48" y="49" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#096459" text-anchor="start">TEAM SCIENCE   /   REPRODUCTION DESIGN</text>
-<text x="48" y="106" font-family="Georgia, serif" font-size="41" font-weight="400" fill="#162e37" text-anchor="start">Following a finding back to its source</text>
-<text x="49" y="148" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#39515a" text-anchor="start">Article estimates are checked against the journal’s workbooks and printed figures.</text>
-<path d="M48 176H1152" stroke="#c6d3d3" stroke-width="1.4"/>
-<rect x="48" y="230" width="323" height="132" rx="8" fill="#f1f5f5" stroke="#c6d3d3" stroke-width="1.5"/>
-<text x="65" y="265" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#096459" text-anchor="start">Article records</text>
-<text x="65" y="298" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Team size, citation count and</text>
-<text x="65" y="323" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">disruption for each article.</text>
-<rect x="448" y="230" width="325" height="132" rx="8" fill="#e9f4f0" stroke="#c6d3d3" stroke-width="1.5"/>
-<text x="465" y="265" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#096459" text-anchor="start">Re-estimate</text>
-<text x="465" y="298" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Filter eligible records, aggregate</text>
-<text x="465" y="323" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">by team size and measure tails.</text>
-<rect x="48" y="417" width="323" height="132" rx="8" fill="#f1f5f5" stroke="#c6d3d3" stroke-width="1.5"/>
-<text x="65" y="452" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#096459" text-anchor="start">Published figures</text>
-<text x="65" y="485" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Official source workbooks and</text>
-<text x="65" y="510" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">printed vector curves.</text>
-<rect x="448" y="417" width="325" height="132" rx="8" fill="#faf1e6" stroke="#c6d3d3" stroke-width="1.5"/>
-<text x="465" y="452" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#85512b" text-anchor="start">Reconcile</text>
-<text x="465" y="485" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Compare table values with the</text>
-<text x="465" y="510" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">scale of the printed curve.</text>
-<path d="M371 296 H443" fill="none" stroke="#47716d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M443.0 296.0 L433.0 300.0 L433.0 292.0 Z" fill="#47716d"/>
-<path d="M371 483 H443" fill="none" stroke="#47716d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M443.0 483.0 L433.0 487.0 L433.0 479.0 Z" fill="#47716d"/>
-<rect x="862" y="320" width="289" height="144" rx="8" fill="#f1f5f5" stroke="#c6d3d3" stroke-width="1.5"/>
-<text x="879" y="355" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#096459" text-anchor="start">Tables → report</text>
-<text x="879" y="388" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">Each reported point has</text>
-<text x="879" y="413" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">a panel, team size and</text>
-<text x="879" y="438" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#39515a" text-anchor="start">named statistic.</text>
-<path d="M773 295 H812 V360 H857" fill="none" stroke="#47716d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M857.0 360.0 L847.0 364.0 L847.0 356.0 Z" fill="#47716d"/>
-<path d="M773 482 H812 V425 H857" fill="none" stroke="#47716d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M857.0 425.0 L847.0 429.0 L847.0 421.0 Z" fill="#47716d"/>
-<path d="M48 608H1152" stroke="#c6d3d3" stroke-width="1.4"/>
-<text x="48" y="653" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#096459" text-anchor="start">Research agent</text>
-<text x="48" y="690" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#39515a" text-anchor="start">Given the question, it runs the analysis, inspects the tables and reports which conclusions the inputs support.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1256" height="517" viewBox="0 0 1256 517" role="img" aria-labelledby="title desc"><title id="title">Team Science: an agent-led reproduction</title><desc id="desc">The research agent executes scripts on individual article records to estimate disruption and citation rates by team size. A separate check of a published software curve compares a workbook with the printed figure. The ten disruption values match after rescaling by fourteen; the reason for the scale difference is unknown.</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#575967"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#292933">
+<rect x="0" y="0" width="1256" height="517" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="22" y="39" font-size="31" font-weight="700" fill="#292933" text-anchor="start">Team Science</text>
+<path d="M253 15V43" fill="none" stroke="#B8B7C2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="273" y="37" font-size="22" font-weight="400" fill="#515563" text-anchor="start">How does team size relate to disruption and citations?</text>
+<text x="1236" y="36" font-size="17" font-weight="400" fill="#515563" text-anchor="end">Wu, Wang &amp; Evans · Nature, 2019</text>
+<circle cx="33" cy="81" r="12" fill="#FFFFFF" stroke="#575967" stroke-width="1.8"/>
+<text x="33" y="87" font-size="16" font-weight="700" fill="#292933" text-anchor="middle">A</text>
+<text x="55" y="88" font-size="22" font-weight="700" fill="#292933" text-anchor="start">Recompute from article records</text>
+<circle cx="672" cy="81" r="12" fill="#FFFFFF" stroke="#575967" stroke-width="1.8"/>
+<text x="672" y="87" font-size="16" font-weight="700" fill="#292933" text-anchor="middle">B</text>
+<text x="694" y="88" font-size="22" font-weight="700" fill="#292933" text-anchor="start">Check the published software curve</text>
+<rect x="18" y="105" width="619" height="310" rx="9" fill="#EEECFB" stroke="none" stroke-width="1"/>
+<rect x="656" y="105" width="582" height="310" rx="9" fill="#E8F2D3" stroke="none" stroke-width="1"/>
+<rect x="37" y="122" width="242" height="64" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="37" y="122" width="242" height="29" rx="5" fill="#F2F2F5" stroke="none" stroke-width="1"/>
+<rect x="37" y="146" width="242" height="5" rx="0" fill="#F2F2F5" stroke="none" stroke-width="1"/>
+<text x="49" y="143" font-size="18" font-weight="700" fill="#292933" text-anchor="start">Released article records</text>
+<text x="49" y="174" font-size="17" font-weight="400" fill="#515563" text-anchor="start">24,173,947 eligible papers</text>
+<path d="M281 154 H314" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="317" y="122" width="300" height="64" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="317" y="122" width="300" height="29" rx="5" fill="#D5CEF6" stroke="none" stroke-width="1"/>
+<rect x="317" y="146" width="300" height="5" rx="0" fill="#D5CEF6" stroke="none" stroke-width="1"/>
+<text x="329" y="143" font-size="18" font-weight="700" fill="#292933" text-anchor="start">Group by team size</text>
+<text x="329" y="174" font-size="17" font-weight="400" fill="#515563" text-anchor="start">Compute each group’s top-5% rate.</text>
+<path d="M467 186 V201" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="37" y="204" width="580" height="194" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="53" y="229" font-size="19" font-weight="700" fill="#292933" text-anchor="start">Papers reaching the top 5%</text>
+<text x="601" y="229" font-size="16" font-weight="400" fill="#515563" text-anchor="end">Figure 2d</text>
+<text x="53" y="252" font-size="16" font-weight="400" fill="#515563" text-anchor="start">Rate relative to the 5% baseline</text>
+<path d="M86 264 V365 H400" fill="none" stroke="#B8B7C2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="370" font-size="15" font-weight="400" fill="#515563" text-anchor="end">0×</text>
+<text x="76" y="319" font-size="15" font-weight="400" fill="#515563" text-anchor="end">1×</text>
+<path d="M86 314 H400" fill="none" stroke="#B8B7C2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="76" y="268" font-size="15" font-weight="400" fill="#515563" text-anchor="end">2×</text>
+<path d="M86.0 365v4" fill="none" stroke="#B8B7C2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86.0" y="386" font-size="15" font-weight="400" fill="#515563" text-anchor="middle">1</text>
+<path d="M400.0 365v4" fill="none" stroke="#B8B7C2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="400.0" y="386" font-size="15" font-weight="400" fill="#515563" text-anchor="middle">10</text>
+<text x="245" y="386" font-size="15" font-weight="400" fill="#515563" text-anchor="middle">Authors per paper</text>
+<path d="M86.00 275.86 L120.89 298.72 L155.78 310.85 L190.67 322.69 L225.56 332.78 L260.44 339.82 L295.33 344.84 L330.22 347.83 L365.11 349.79 L400.00 350.81" fill="none" stroke="#655BC1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="83.2" y="273.05799701046334" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<rect x="118.08888888888889" y="295.91899986067966" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<rect x="152.97777777777776" y="308.05203170547503" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<rect x="187.86666666666667" y="319.8860817671504" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<rect x="222.75555555555553" y="329.98163396301265" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<rect x="257.64444444444445" y="337.0225020413632" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<rect x="292.53333333333336" y="342.0442825385415" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<rect x="327.4222222222222" y="345.0307022645378" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<rect x="362.3111111111111" y="346.9856342372199" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<rect x="397.2" y="348.0143267413763" width="5.6" height="5.6" rx="0" fill="#655BC1" stroke="none" stroke-width="1"/>
+<path d="M404 350.81h12" fill="none" stroke="#655BC1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="422" y="355.8143267413763" font-size="16" font-weight="700" fill="#655BC1" text-anchor="start">Disruption  0.28×</text>
+<path d="M86.00 318.52 L120.89 313.88 L155.78 318.37 L190.67 317.72 L225.56 315.43 L260.44 311.94 L295.33 307.00 L330.22 301.05 L365.11 294.82 L400.00 289.87" fill="none" stroke="#49796F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="86.0" cy="318.5247772038372" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<circle cx="120.88888888888889" cy="313.8764409254491" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<circle cx="155.77777777777777" cy="318.3675421198625" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<circle cx="190.66666666666669" cy="317.72045933492274" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<circle cx="225.55555555555554" cy="315.4331863547715" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<circle cx="260.44444444444446" cy="311.938616102946" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<circle cx="295.33333333333337" cy="306.99886873576884" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<circle cx="330.22222222222223" cy="301.05468586057833" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<circle cx="365.1111111111111" cy="294.8243790768288" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<circle cx="400.0" cy="289.8682023779444" r="3.2" fill="#49796F" stroke="none" stroke-width="1"/>
+<path d="M404 289.87h12" fill="none" stroke="#49796F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="422" y="294.8682023779444" font-size="16" font-weight="700" fill="#49796F" text-anchor="start">Citations  1.47×</text>
+<rect x="675" y="122" width="253" height="64" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="675" y="122" width="253" height="29" rx="5" fill="#F2F2F5" stroke="none" stroke-width="1"/>
+<rect x="675" y="146" width="253" height="5" rx="0" fill="#F2F2F5" stroke="none" stroke-width="1"/>
+<text x="687" y="143" font-size="18" font-weight="700" fill="#292933" text-anchor="start">Nature source workbook</text>
+<text x="687" y="174" font-size="17" font-weight="400" fill="#515563" text-anchor="start">Software disruption values</text>
+<rect x="948" y="122" width="270" height="64" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="948" y="122" width="270" height="29" rx="5" fill="#F2F2F5" stroke="none" stroke-width="1"/>
+<rect x="948" y="146" width="270" height="5" rx="0" fill="#F2F2F5" stroke="none" stroke-width="1"/>
+<text x="960" y="143" font-size="18" font-weight="700" fill="#292933" text-anchor="start">Printed Figure 2f</text>
+<text x="960" y="174" font-size="17" font-weight="400" fill="#515563" text-anchor="start">Values read from the PDF curves</text>
+<path d="M802 186 V198 H1083 V186" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M941 198 V211" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="675" y="213" width="543" height="185" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="690" y="238" font-size="19" font-weight="700" fill="#292933" text-anchor="start">Compare values at the same team size</text>
+<rect x="689" y="247" width="515" height="28" rx="3" fill="#F2F2F5" stroke="none" stroke-width="1"/>
+<text x="700" y="267" font-size="16" font-weight="700" fill="#515563" text-anchor="start">Team size</text>
+<text x="918" y="267" font-size="16" font-weight="700" fill="#515563" text-anchor="end">Workbook</text>
+<text x="1029" y="267" font-size="16" font-weight="700" fill="#515563" text-anchor="end">÷ 14</text>
+<text x="1192" y="267" font-size="16" font-weight="700" fill="#515563" text-anchor="end">In print</text>
+<text x="700" y="294" font-size="17" font-weight="400" fill="#292933" text-anchor="start">1</text>
+<text x="918" y="294" font-size="17" font-weight="400" fill="#292933" text-anchor="end">20.0000</text>
+<text x="1029" y="294" font-size="17" font-weight="700" fill="#655BC1" text-anchor="end">1.4286</text>
+<text x="1192" y="294" font-size="17" font-weight="700" fill="#655BC1" text-anchor="end">1.4286</text>
+<text x="700" y="321" font-size="17" font-weight="400" fill="#292933" text-anchor="start">10</text>
+<text x="918" y="321" font-size="17" font-weight="400" fill="#292933" text-anchor="end">3.5815</text>
+<text x="1029" y="321" font-size="17" font-weight="700" fill="#655BC1" text-anchor="end">0.2558</text>
+<text x="1192" y="321" font-size="17" font-weight="700" fill="#655BC1" text-anchor="end">0.2558</text>
+<path d="M690 333 H1203" fill="none" stroke="#DCDFDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="700" cy="354" r="9" fill="#FFFFFF" stroke="#53815B" stroke-width="1.4"/>
+<path d="M695.5 354l3.2 3.3 6-7" fill="none" stroke="#47764E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="718" y="360" font-size="17" font-weight="700" fill="#292933" text-anchor="start">All 10 points match at plot precision.</text>
+<text x="690" y="384" font-size="17" font-weight="400" fill="#515563" text-anchor="start">The source gives no reason for the factor of 14.</text>
+<path d="M329 415 V431 H947 V415" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M535 431 V445" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="115" y="445" width="625" height="52" rx="5" fill="#F2F2F5" stroke="none" stroke-width="1"/>
+<rect x="125" y="456" width="146" height="30" rx="3" fill="#FBDF7D" stroke="none" stroke-width="1"/>
+<text x="137" y="477" font-size="17" font-weight="700" fill="#292933" text-anchor="start">Research agent</text>
+<text x="285" y="477" font-size="17" font-weight="400" fill="#292933" text-anchor="start">Run scripts, inspect outputs and retry failed checks.</text>
+<path d="M741 471 H782" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="785" y="445" width="355" height="52" rx="5" fill="#F2F2F5" stroke="none" stroke-width="1"/>
+<path d="M801 461h11l5 5v14h-16z M811 461v6h6 M804 471h10 M804 475h7" fill="none" stroke="#515563" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="827" y="467" font-size="17" font-weight="700" fill="#292933" text-anchor="start">Research report</text>
+<text x="827" y="487" font-size="16" font-weight="400" fill="#515563" text-anchor="start">Findings, figures and discrepancies</text>
+</g></svg>
