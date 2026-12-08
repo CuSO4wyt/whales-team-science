@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1256" height="517" viewBox="0 0 1256 517" role="img" aria-labelledby="title desc"><title id="title">Team Science: an agent-led reproduction</title><desc id="desc">The research agent executes scripts on individual article records to estimate disruption and citation rates by team size. A separate check of a published software curve compares a workbook with the printed figure. The ten disruption values match after rescaling by fourteen; the reason for the scale difference is unknown.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1256" height="463" viewBox="0 54 1256 463" role="img" aria-labelledby="title desc"><title id="title">Team Science: an agent-led reproduction</title><desc id="desc">The research agent executes scripts on individual article records to estimate disruption and citation rates by team size. A separate check of a published software curve compares a workbook with the printed figure. The ten disruption values match after rescaling by fourteen; the reason for the scale difference is unknown.</desc>
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#575967"/></marker></defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#292933">
 <rect x="0" y="0" width="1256" height="517" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
-<text x="22" y="39" font-size="31" font-weight="700" fill="#292933" text-anchor="start">Team Science</text>
-<path d="M253 15V43" fill="none" stroke="#B8B7C2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="273" y="37" font-size="22" font-weight="400" fill="#515563" text-anchor="start">How does team size relate to disruption and citations?</text>
-<text x="1236" y="36" font-size="17" font-weight="400" fill="#515563" text-anchor="end">Wu, Wang &amp; Evans · Nature, 2019</text>
 <circle cx="33" cy="81" r="12" fill="#FFFFFF" stroke="#575967" stroke-width="1.8"/>
 <text x="33" y="87" font-size="16" font-weight="700" fill="#292933" text-anchor="middle">A</text>
 <text x="55" y="88" font-size="22" font-weight="700" fill="#292933" text-anchor="start">Recompute from article records</text>

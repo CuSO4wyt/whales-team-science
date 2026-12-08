@@ -30,6 +30,10 @@ The optional standalone CLI entry is `make research`. Sign in to Codex CLI and p
 
 ## From source data to a conclusion
 
+![Article-level estimates and comparison of the published software disruption curve with its source workbook](design/architecture.png)
+
+*Figure 1. Team Science reproduces findings from Wu, Wang and Evans (Nature, 2019). Panel A shows how citation and disruption rates vary with team size in the released article records. Panel B compares the published software disruption curve with its source workbook.*
+
 | Stage | Implementation | Evidence |
 | --- | --- | --- |
 | Source selection | Inspect the primary paper and the authors' Harvard Dataverse deposit. The full archive has 24,174,022 article rows. | [Source inventory](data/SOURCES.md), [sample flow and archive identity](data/manifest.json) |
