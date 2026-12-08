@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1256" height="463" viewBox="0 54 1256 463" role="img" aria-labelledby="title desc"><title id="title">Team Science: an agent-led reproduction</title><desc id="desc">The research agent executes scripts on individual article records to estimate disruption and citation rates by team size. A separate check of a published software curve compares a workbook with the printed figure. The ten disruption values match after rescaling by fourteen; the reason for the scale difference is unknown.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1256" height="504" viewBox="0 54 1256 504" role="img" aria-labelledby="title desc"><title id="title">Team Science: an agent-led reproduction</title><desc id="desc">The research agent executes scripts on individual article records to estimate disruption and citation rates by team size. A separate check of a published software curve compares a workbook with the printed figure. The ten disruption values match after rescaling by fourteen; the reason for the scale difference is unknown. For an open follow-up, the agent chooses three eras and compares teams of one to three against four or more authors at each era’s 90th percentile. Counts and shares are recomputed before the answer is accepted.</desc>
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#575967"/></marker></defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#292933">
-<rect x="0" y="0" width="1256" height="517" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1256" height="558" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
 <circle cx="33" cy="81" r="12" fill="#FFFFFF" stroke="#575967" stroke-width="1.8"/>
 <text x="33" y="87" font-size="16" font-weight="700" fill="#292933" text-anchor="middle">A</text>
 <text x="55" y="88" font-size="22" font-weight="700" fill="#292933" text-anchor="start">Recompute from article records</text>
@@ -94,15 +94,24 @@
 <path d="M695.5 354l3.2 3.3 6-7" fill="none" stroke="#47764E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="718" y="360" font-size="17" font-weight="700" fill="#292933" text-anchor="start">All 10 points match at plot precision.</text>
 <text x="690" y="384" font-size="17" font-weight="400" fill="#515563" text-anchor="start">The source gives no reason for the factor of 14.</text>
-<path d="M329 415 V431 H947 V415" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M535 431 V445" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<rect x="115" y="445" width="625" height="52" rx="5" fill="#F2F2F5" stroke="none" stroke-width="1"/>
-<rect x="125" y="456" width="146" height="30" rx="3" fill="#FBDF7D" stroke="none" stroke-width="1"/>
-<text x="137" y="477" font-size="17" font-weight="700" fill="#292933" text-anchor="start">Research agent</text>
-<text x="285" y="477" font-size="17" font-weight="400" fill="#292933" text-anchor="start">Run scripts, inspect outputs and retry failed checks.</text>
-<path d="M741 471 H782" fill="none" stroke="#575967" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<rect x="785" y="445" width="355" height="52" rx="5" fill="#F2F2F5" stroke="none" stroke-width="1"/>
-<path d="M801 461h11l5 5v14h-16z M811 461v6h6 M804 471h10 M804 475h7" fill="none" stroke="#515563" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="827" y="467" font-size="17" font-weight="700" fill="#292933" text-anchor="start">Research report</text>
-<text x="827" y="487" font-size="16" font-weight="400" fill="#515563" text-anchor="start">Findings, figures and discrepancies</text>
+<circle cx="33" cy="442" r="12" fill="#FFFFFF" stroke="#575967" stroke-width="1.8"/>
+<text x="33" y="448" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="55" y="449" font-size="22" font-weight="700">Does the small-team pattern hold across publication eras?</text>
+<rect x="18" y="469" width="388" height="66" rx="5" fill="#FFFFFF" stroke="#D9D9E1" stroke-width="1.3"/>
+<rect x="18" y="469" width="388" height="29" rx="5" fill="#FBDF7D"/>
+<rect x="18" y="493" width="388" height="5" fill="#FBDF7D"/>
+<text x="31" y="490" font-size="18" font-weight="700">Agent selects the comparison</text>
+<text x="31" y="522" font-size="17" fill="#515563">3 eras · 1–3 vs. 4+ authors · top 10% per era</text>
+<rect x="448" y="469" width="360" height="66" rx="5" fill="#FFFFFF" stroke="#D9D9E1" stroke-width="1.3"/>
+<rect x="448" y="469" width="360" height="29" rx="5" fill="#D5CEF6"/>
+<rect x="448" y="493" width="360" height="5" fill="#D5CEF6"/>
+<text x="461" y="490" font-size="18" font-weight="700">Check against article records</text>
+<text x="461" y="522" font-size="17" fill="#515563">Recompute each reported count and share.</text>
+<rect x="850" y="469" width="388" height="66" rx="5" fill="#FFFFFF" stroke="#D9D9E1" stroke-width="1.3"/>
+<rect x="850" y="469" width="388" height="29" rx="5" fill="#E8F2D3"/>
+<rect x="850" y="493" width="388" height="5" fill="#E8F2D3"/>
+<text x="863" y="490" font-size="18" font-weight="700">Smaller teams lead in all three eras</text>
+<text x="863" y="522" font-size="17" fill="#515563">1994–2014: 12.41% vs. 7.99%</text>
+<path d="M406 502 H445" fill="none" stroke="#575967" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M808 502 H847" fill="none" stroke="#575967" stroke-width="1.7" marker-end="url(#arrow)"/>
 </g></svg>

@@ -38,7 +38,7 @@ Run `make research-cohorts` for a fresh agent analysis. It uses the bundled samp
 
 ![Article-level estimates and comparison of the published software disruption curve with its source workbook](design/architecture.png)
 
-*Figure 1. Team Science reproduces findings from Wu, Wang and Evans (Nature, 2019). Panel A shows how citation and disruption rates vary with team size in the released article records. Panel B compares the published software disruption curve with its source workbook.*
+*Figure 1. Team Science reproduces findings from Wu, Wang and Evans (Nature, 2019). Panel A shows how citation and disruption rates vary with team size in the released article records. Panel B compares the published software disruption curve with its source workbook. Panel C follows an open question from the agent’s choice of eras and team sizes to the counts and shares verified against article records.*
 
 | Stage | Implementation | Evidence |
 | --- | --- | --- |
