@@ -13,7 +13,7 @@ Return one JSON object. Never include private reasoning, shell commands, markdow
 def records(path):
     with path.open() as f:return list(csv.DictReader(f))
 
-def lookup_rows(action):
+def lookup_rows(action, results=Path("outputs")):
     metric = action["metric"]
     panel = action.get("panel")
     band = action.get("band", action.get("stratum"))
@@ -25,7 +25,7 @@ def lookup_rows(action):
     for source, metric_column in [
         ("data/notebook-comparison.csv", "metric"),
         ("data/population-summary.csv", "estimate_name"),
-        ("outputs/sample-summary.csv", "estimate_name"),
+        (str(results/"sample-summary.csv"), "estimate_name"),
     ]:
         result[source] = [
             row for row in records(Path(source))
@@ -57,13 +57,14 @@ def published_values(action):
 
 
 def main():
+    if os.getenv("WHALES_AGENT","codex") == "codex":
+        from run_codex import main as codex_main
+        return codex_main()
+    from verify_research import reproduction_evidence
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--question",type=Path,default=Path("research/question.md"))
     p.add_argument("--output",type=Path,default=Path("research/runs"))
     args=p.parse_args()
-    if os.getenv("WHALES_AGENT","codex")=="codex":
-        from run_codex import main as codex_main
-        return codex_main()
     if os.getenv("WHALES_AGENT")!="claude" or not shutil.which("claude"):
         raise SystemExit("Choose WHALES_AGENT=codex or install Claude Code for WHALES_AGENT=claude.")
     stamp=datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -72,6 +73,7 @@ def main():
     log={"question":prompt,"harness":"Claude Code CLI with project-scoped evidence tools",
          "version":subprocess.check_output(["claude","--version"],text=True).strip(),
          "steps":[],"models":[],"status":"running"}
+    results = dest / "results"
     observations=[]
     complete=False
     def persist():
@@ -84,12 +86,13 @@ def main():
                     "source":"Wu, Wang & Evans (2019). The Figure 2a caption describes median citations and the authors’ article notebook plots means. For disruption, the notebook ranks group means against a random reference of 10,000 pooled article scores. Figure 2d includes threshold ties, and Figure 3a uses six explicit citation groups. See docs/author-article-methods.md.",
                     "inputs":{"data/notebook-comparison.csv":"Primary article series using the authors’ estimators and explicit six citation bands, including full and seeded disruption references", "docs/author-article-methods.md":"Verified article procedures and figure-level comparisons", "data/articles-sample.npz":"Work-level CC0 sample; recomputed offline", "data/population-summary.csv":"Full-data sensitivity estimates including fractional tail ties, alternative citation bands and median citations","data/publisher-values.csv":"Official workbook values for Figs. 2 and 4; published aggregates", "data/published-figure3a.csv":"All 60 official citation-band points", "data/figure2f-scale-audit.csv":"Ten Fig. 2f PDF vector points, original workbook values and scale cross-check"}}
         if name=="reproduce":
-            run=subprocess.run(["make","reproduce",f"PYTHON={sys.executable}"],capture_output=True,text=True,timeout=240)
+            run=subprocess.run(["make","reproduce",f"PYTHON={sys.executable}",f"OUT={results}"],capture_output=True,text=True,timeout=240)
             complete=(run.returncode==0)
-            return {"command":"make reproduce","exit_code":run.returncode,"output":(run.stdout+run.stderr).replace(sys.executable,"python3")[-1600:]}
+            claim = reproduction_evidence(results) if complete else None
+            return {"include_in_answer":claim, "command":"make reproduce","exit_code":run.returncode,"output":(run.stdout+run.stderr).replace(sys.executable,"python3")[-1600:]}
         if name=="rows":
             if not complete:raise ValueError("Run reproduce before inspecting the fresh output rows.")
-            return lookup_rows(a)
+            return lookup_rows(a, results)
         if name=="published":
             return published_values(a)
         raise ValueError("Unknown research tool")
@@ -116,7 +119,10 @@ def main():
                     if not complete or not any(s["action"]["tool"]=="rows" for s in log["steps"]):
                         observations.append({"error":"Please run reproduce and inspect the result rows before finishing."});continue
                     answer=action.get("answer","").strip()
-                    if not answer:raise ValueError("Empty answer")
+                    claim = reproduction_evidence(results)
+                    if claim not in answer:
+                        observations.append({"error":"Include the verified sample result verbatim.", "include_in_answer":claim});continue
+                    log["verification"] = claim
                     (dest/"answer.md").write_text(answer+"\n")
                     log["status"]="complete";log["model_turns"]=turn+1;persist();print("Research evidence:",dest);return
                 try:result=act(action)

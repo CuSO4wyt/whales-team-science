@@ -3,7 +3,7 @@ BOOTSTRAP_PYTHON ?= python3.12
 OUT ?= outputs
 ZIP ?= data/raw/articles.zip
 
-.PHONY: setup reproduce full research test
+.PHONY: setup reproduce full research research-cohorts test
 setup:
 	$(BOOTSTRAP_PYTHON) -m venv .venv
 	.venv/bin/python -m pip install -r requirements.txt
@@ -23,5 +23,7 @@ full:
 	$(MAKE) reproduce PYTHON="$(PYTHON)" OUT="$(OUT)"
 research:
 	$(PYTHON) scripts/research.py
+research-cohorts:
+	$(PYTHON) scripts/run_codex.py --study cohorts
 test:
 	$(PYTHON) -m unittest discover -s tests

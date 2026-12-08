@@ -28,6 +28,12 @@ The full path needs roughly 3 GB of free disk plus working memory. Pass `ZIP=/pa
 
 The optional standalone CLI entry is `make research`. Sign in to Codex CLI and permit use of your chosen model service for the question and project evidence. The runner records command exit codes and the final answer in a timestamped directory. With a separately authorized Claude Code configuration, `WHALES_AGENT=claude make research` uses a bounded loop with four local tools for inspecting the manifest, recomputing, looking up result rows and reading published comparisons. In a [standalone Codex run](research/runs/standalone-notebook-check/), the agent rebuilt the report, recalculated the 240 article estimates and independently measured the printed software curve. Both result files matched their repository copies byte for byte. The Claude adapter’s data lookups were tested locally. An end-to-end Claude run remains unverified.
 
+### Does the result hold across publication eras?
+
+We gave Codex [one follow-up question](research/cohort-question.md) and let it choose the years, team sizes and disruption threshold. It compared teams of 1–3 authors with teams of 4 or more, using each era’s 90th percentile as the cutoff. Smaller teams reached the cutoff more often in all three eras. In 1954–1973 the shares were 10.19% and 8.65%. In 1994–2014 they were 12.41% and 7.99%. These are descriptive comparisons of the released article records. [Agent’s answer](research/runs/20261208T120854Z/answer.md) · [Counts and cutoffs](research/runs/20261208T120854Z/results/cohorts.csv) · [Commands and verification](research/runs/20261208T120854Z/actions.json)
+
+Run `make research-cohorts` for a fresh agent analysis. It uses the bundled sample by default and the population arrays when available after `make full`. The host recomputes the agent’s selected comparison from the input and checks each row quoted in its answer. To verify the published follow-up without a model call, run `.venv/bin/python scripts/verify_research.py research/runs/20261208T120854Z --cohort-data data/raw/full.npz` after full data preparation. For the original research question, the runner rebuilds the report in the new run directory and checks the sample result and Figure 3a reference values before accepting the answer.
+
 ## From source data to a conclusion
 
 ![Article-level estimates and comparison of the published software disruption curve with its source workbook](design/architecture.png)

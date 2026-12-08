@@ -1,0 +1,44 @@
+{
+  "question": "Are small teams more likely to produce highly disruptive papers across different publication eras?",
+  "agent": "codex-cli 0.174.0-alpha.17",
+  "model": "configured default",
+  "steps": [
+    {
+      "command": "/bin/zsh -lc \"pwd; rg --files -g AGENTS.md -g '*cohort*' -g '*full*'\"",
+      "exit_code": 0,
+      "output": ".\nscripts/cohort_evidence.py\nresearch/cohort-question.md\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'python3 scripts/cohort_evidence.py --help'",
+      "exit_code": 0,
+      "output": "usage: cohort_evidence.py [-h] --data DATA --out OUT --breaks BREAKS\n                          [BREAKS ...] --teams LOW1 HIGH1 LOW2 HIGH2\n                          --percentile PERCENTILE --reference {period,pooled}\n\nCompute and verify an agent-selected publication-era comparison from article\nrecords.\n\noptions:\n  -h, --help            show this help message and exit\n  --data DATA\n  --out OUT\n  --breaks BREAKS [BREAKS ...]\n                        Half-open year boundaries.\n  --teams LOW1 HIGH1 LOW2 HIGH2\n  --percentile PERCENTILE\n  --reference {period,pooled}\n"
+    },
+    {
+      "command": "/bin/zsh -lc \"python3 -c \\\"import numpy as np; a=np.load('data/raw/full.npz'); print([(k,a[k].shape,str(a[k].dtype)) for k in a.files]); print({k:a[k][:8].tolist() for k in a.files})\\\"\"",
+      "exit_code": 0,
+      "output": "[('year', (24173947,), 'int16'), ('team', (24173947,), 'int32'), ('citations', (24173947,), 'int32'), ('D', (24173947,), 'float64')]\n{'year': [1954, 1954, 1954, 1954, 1954, 1954, 1954, 1954], 'team': [1, 2, 1, 1, 1, 1, 1, 1], 'citations': [3, 5, 3, 2, 1, 41, 2, 1], 'D': [0.0045662100456621, -0.0005822981366459, -0.0002328288707799, -0.0007238508867173, -0.0007763975155279, -0.0099620493358633, 0.0, -0.005524861878453]}\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat scripts/cohort_evidence.py'",
+      "exit_code": 0,
+      "output": "\", \"|---|---:|---:|---:|---:|\"]\n    for r in rows:\n        authors = str(r[\"min_team\"]) if r[\"min_team\"] == r[\"max_team\"] else f\"{r['min_team']}-{r['max_team']}\"\n        lines.append(f\"| {r['first_year']}-{r['last_year']} | {authors} | {r['papers']:,} | {r['at_or_above']:,} | {r['percent']:.2f}% |\")\n    return lines\n\n\ndef verify(directory, data, answer):\n    plan = json.loads((directory/\"method.json\").read_text())\n    rows = calculate(data, **plan)\n    with (directory/\"cohorts.csv\").open(newline=\"\") as stream:\n        reported = list(csv.DictReader(stream))\n    if reported != [{k: str(v) for k, v in r.items()} for r in rows]:\n        raise ValueError(\"Cohort evidence disagrees with the article records.\")\n    if not all(line in answer.splitlines() for line in table_lines(rows)[2:]):\n        raise ValueError(\"The final answer must include the verified rows printed by the cohort tool.\")\n    return f\"Verified article counts, tail counts, cutoffs and shares in {len(rows)} cohort rows.\"\n\n\ndef main():\n    p = argparse.ArgumentParser(description=__doc__)\n    p.add_argument(\"--data\", required=True, type=Path)\n    p.add_argument(\"--out\", required=True, type=Path)\n    p.add_argument(\"--breaks\", nargs=\"+\", required=True, type=int, help=\"Half-open year boundaries.\")\n    p.add_argument(\"--teams\", nargs=4, required=True, type=int, metavar=(\"LOW1\",\"HIGH1\",\"LOW2\",\"HIGH2\"))\n    p.add_argument(\"--percentile\", type=float, required=True)\n    p.add_argument(\"--reference\", choices=[\"period\",\"pooled\"], required=True)\n    a = p.parse_args()\n    plan = dict(breaks=a.breaks, teams=[a.teams[:2], a.teams[2:]], percentile=a.percentile, reference=a.reference)\n    rows = calculate(a.data, **plan)\n    a.out.mkdir(parents=True, exist_ok=True)\n    with (a.out/\"cohorts.csv\").open(\"w\", newline=\"\") as stream:\n        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator=\"\\n\")\n        writer.writeheader()\n        writer.writerows(rows)\n    (a.out/\"method.json\").write_text(json.dumps(plan, indent=2)+\"\\n\")\n    print(\"\\n\".join(table_lines(rows)))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    },
+    {
+      "command": "/bin/zsh -lc \"python3 -c \\\"import numpy as np; a=np.load('data/raw/full.npz'); y=a['year']; t=a['team']; d=a['D']; print('years/counts',np.unique(y,return_counts=True)); print('team quantiles',np.quantile(t,[0,.25,.5,.75,.9,.99,1])); print('finite D',np.isfinite(d).sum(),'range',np.nanmin(d),np.nanmax(d))\\\"\"",
+      "exit_code": 0,
+      "output": "years/counts (array([1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964,\n       1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975,\n       1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986,\n       1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997,\n       1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008,\n       2009, 2010, 2011, 2012, 2013, 2014], dtype=int16), array([  43059,   39396,   41609,   45129,   49172,   54118,   59027,\n         73511,   79489,   86162,   95625,  108697,  125350,  138230,\n        153651,  166503,  166310,  187326,  204207,  212554,  217075,\n        230234,  240605,  253574,  259096,  276841,  291119,  307803,\n        323510,  340446,  355430,  376615,  372889,  381597,  392560,\n        406397,  421316,  437371,  455679,  474565,  496136,  524265,\n        572054,  588579,  593693,  609106,  624585,  637178,  656058,\n        687009,  727300,  764000,  812923,  879184,  927706,  964076,\n        983015, 1012248,  995823,  852319,  322843]))\nteam quantiles [1.00e+00 2.00e+00 3.00e+00 5.00e+00 7.00e+00 1.30e+01 3.22e+03]\nfinite D 24173947 range -1.0 0.9939091915836102\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'python3 scripts/cohort_evidence.py --data data/raw/full.npz --out research/runs/20261208T120854Z/results --breaks 1954 1974 1994 2015 --teams 1 3 4 3220 --percentile 90 --reference period'",
+      "exit_code": 0,
+      "output": "| Years | Authors | Papers | At or above cutoff | Share |\n|---|---:|---:|---:|---:|\n| 1954-1973 | 1-3 | 1,868,137 | 190,328 | 10.19% |\n| 1954-1973 | 4-3220 | 260,988 | 22,585 | 8.65% |\n| 1974-1993 | 1-3 | 4,716,735 | 509,236 | 10.80% |\n| 1974-1993 | 4-3220 | 2,097,987 | 172,339 | 8.21% |\n| 1994-2014 | 1-3 | 6,930,104 | 860,124 | 12.41% |\n| 1994-2014 | 4-3220 | 8,299,996 | 663,487 | 7.99% |\n"
+    }
+  ],
+  "study": "cohorts",
+  "data": "data/raw/full.npz",
+  "error": "Reconnecting... 5/5 (stream disconnected before completion: Connection reset by peer (os error 54))",
+  "exit_code": 0,
+  "executed_tools": 6,
+  "verification": "Verified article counts, tail counts, cutoffs and shares in 6 cohort rows.",
+  "status": "complete"
+}
